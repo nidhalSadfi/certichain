@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Students | CertiChain</title>
+  <link rel="icon" href="/assets/img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="/assets/vendor/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/assets/vendor/fonts.css">
+  <link rel="stylesheet" href="/assets/css/app.css">
+  <script src="/assets/vendor/bootstrap.bundle.min.js" defer></script>
+  <script src="/assets/js/pages/university-students.js" type="module"></script>
+</head>
+<body>
+<main hidden>
+  <div class="page-head"><h1>Students</h1></div>
+  <div class="row g-4">
+    <div class="col-xl-4">
+      <form id="add" class="panel">
+        <h2>Register a student</h2>
+        <div class="mb-3"><label class="form-label" for="full_name">Full name</label><input class="form-control" id="full_name" name="full_name" required maxlength="200" autocomplete="off"></div>
+        <div class="mb-3"><label class="form-label" for="student_reference">Student ID</label><input class="form-control" id="student_reference" name="student_reference" required maxlength="50" autocomplete="off"></div>
+        <div class="mb-3"><label class="form-label" for="email">Email</label><input class="form-control" id="email" name="email" type="email" required maxlength="150" autocomplete="off"><div class="form-text">Receives the link to activate the account.</div></div>
+        <button class="btn btn-primary" type="submit">Register student</button>
+      </form>
+      <div class="panel mt-4" id="invitation" hidden></div>
+    </div>
+    <div class="col-xl-8">
+      <label class="visually-hidden" for="search">Search students</label>
+      <input class="form-control mb-3" id="search" type="search" placeholder="Search by name, student ID or email">
+      <div class="panel panel-flush" id="list"></div>
+    </div>
+  </div>
+</main>
+</body>
+</html>

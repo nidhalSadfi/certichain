@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Choose a password | CertiChain</title>
+  <link rel="icon" href="/assets/img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="/assets/vendor/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/assets/vendor/fonts.css">
+  <link rel="stylesheet" href="/assets/css/app.css">
+  <script src="/assets/vendor/bootstrap.bundle.min.js" defer></script>
+  <script src="/assets/js/pages/activate.js" type="module"></script>
+</head>
+<body>
+<main>
+  <div class="auth">
+    <section id="request-section" hidden>
+      <h1>Get a sign-in link</h1>
+      <p class="muted">For a first sign-in or a forgotten password. Use the address your university has for you.</p>
+      <form id="request" class="panel">
+        <div class="mb-3"><label class="form-label" for="email">Email</label><input class="form-control" id="email" name="email" type="email" required autocomplete="email"></div>
+        <button class="btn btn-primary w-100" type="submit">Send link</button>
+      </form>
+    </section>
+    <section id="password-section" hidden>
+      <h1>Choose a password</h1>
+      <form id="set-password" class="panel">
+        <div class="mb-3"><label class="form-label" for="password">New password</label><input class="form-control" id="password" name="password" type="password" required minlength="10" autocomplete="new-password" aria-describedby="password-help"><div class="form-text" id="password-help">At least 10 characters</div></div>
+        <button class="btn btn-primary w-100" type="submit">Save password and sign in</button>
+      </form>
+    </section>
+  </div>
+</main>
+</body>
+</html>

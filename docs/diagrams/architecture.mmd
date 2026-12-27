@@ -1,0 +1,34 @@
+flowchart LR
+  subgraph people [Users]
+    UA([University administrator])
+    ST([Student])
+    EM([Employer])
+    OP([Platform operator])
+  end
+  subgraph browser [Browser]
+    FE["Frontend<br/>HTML, Bootstrap, JavaScript"]
+    MM["MetaMask<br/>optional"]
+  end
+  subgraph server [Django server]
+    API["REST API<br/>accounts, universities, students,<br/>certificates, verification, dashboard"]
+    ADM["Admin site"]
+    SVC["Certificate and verification services<br/>SHA-256, PDF, QR code"]
+    BC["Blockchain client<br/>web3.py"]
+  end
+  DB[("PostgreSQL<br/>records, private PDFs,<br/>encrypted wallets")]
+  subgraph chain [Ganache]
+    SC["CertificateRegistry<br/>smart contract"]
+  end
+  UA --> FE
+  ST --> FE
+  EM --> FE
+  OP --> ADM
+  FE -->|JSON over HTTP| API
+  FE <-->|asks for a signature| MM
+  API --> SVC
+  ADM --> BC
+  SVC --> DB
+  SVC --> BC
+  DB -->|encrypted wallet keys| BC
+  BC -->|JSON-RPC| SC
+  MM -->|signed transaction| API

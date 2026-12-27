@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Issue certificate | CertiChain</title>
+  <link rel="icon" href="/assets/img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="/assets/vendor/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/assets/vendor/fonts.css">
+  <link rel="stylesheet" href="/assets/css/app.css">
+  <script src="/assets/vendor/bootstrap.bundle.min.js" defer></script>
+  <script src="/assets/js/pages/university-issue.js" type="module"></script>
+</head>
+<body>
+<main hidden>
+  <div class="page-head"><div><h1>Issue a certificate</h1><p class="muted">The document's hash is written to the blockchain. It cannot be edited afterwards, only revoked.</p></div></div>
+  <form id="issue" class="panel">
+    <div class="row g-3">
+      <div class="col-md-6"><label class="form-label" for="student-search">Find the student</label><input class="form-control" id="student-search" type="search" placeholder="Name, student ID or email" autocomplete="off"></div>
+      <div class="col-md-6"><label class="form-label" for="student">Student</label><select class="form-select" id="student" name="student" required></select><div class="form-text"><a href="/university/students">Register a new student</a></div></div>
+      <div class="col-md-6"><label class="form-label" for="degree_title">Degree or diploma title</label><input class="form-control" id="degree_title" name="degree_title" required maxlength="200" placeholder="Master of Engineering"></div>
+      <div class="col-md-6"><label class="form-label" for="field_of_study">Field of study</label><input class="form-control" id="field_of_study" name="field_of_study" required maxlength="200" placeholder="Computer Science"></div>
+      <div class="col-md-6"><label class="form-label" for="graduation_date">Graduation date</label><input class="form-control" id="graduation_date" name="graduation_date" type="date" required></div>
+      <div class="col-md-6"><label class="form-label" for="reference_number">Certificate reference number</label><input class="form-control" id="reference_number" name="reference_number" required maxlength="60" placeholder="ENG-2026-001"></div>
+      <fieldset class="col-12">
+        <legend class="form-label fs-6">Document</legend>
+        <div class="form-check"><input class="form-check-input" type="radio" name="source" id="source-generate" value="generate" checked><label class="form-check-label" for="source-generate">Create the diploma PDF, with its QR code printed on it</label></div>
+        <div class="form-check"><input class="form-check-input" type="radio" name="source" id="source-upload" value="upload"><label class="form-check-label" for="source-upload">Upload our own PDF</label></div>
+      </fieldset>
+      <div class="col-12" id="upload-field" hidden><label class="form-label" for="document">Certificate PDF</label><input class="form-control" id="document" name="document" type="file" accept="application/pdf,.pdf"><div class="form-text">Up to 5 MB and 20 pages. The file is kept exactly as you send it.</div></div>
+      <div class="col-12 d-flex align-items-center gap-3"><button class="btn btn-primary" type="submit">Issue certificate</button><span id="progress" role="status" class="muted"></span></div>
+    </div>
+  </form>
+  <section id="issued" hidden></section>
+</main>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Register | CertiChain</title>
+  <link rel="icon" href="/assets/img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="/assets/vendor/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/assets/vendor/fonts.css">
+  <link rel="stylesheet" href="/assets/css/app.css">
+  <script src="/assets/vendor/bootstrap.bundle.min.js" defer></script>
+  <script src="/assets/js/pages/register.js" type="module"></script>
+</head>
+<body>
+<main>
+  <div class="auth auth-wide">
+    <h1>Register a university</h1>
+    <p class="muted">The platform operator checks your details before you can issue certificates. Graduates do not register here: their university opens the account, then they <a href="/activate">choose a password</a>.</p>
+    <form id="register" class="panel">
+      <div class="row g-3">
+        <div class="col-12"><label class="form-label" for="university_name">University name</label><input class="form-control" id="university_name" name="university_name" required maxlength="200" autocomplete="organization"></div>
+        <div class="col-sm-6"><label class="form-label" for="registration_number">Registration number</label><input class="form-control" id="registration_number" name="registration_number" required maxlength="50"></div>
+        <div class="col-sm-6"><label class="form-label" for="official_email">Official email</label><input class="form-control" id="official_email" name="official_email" type="email" required autocomplete="email"></div>
+        <fieldset class="col-12">
+          <legend class="form-label fs-6">Who signs on the blockchain?</legend>
+          <div class="form-check"><input class="form-check-input" type="radio" name="wallet_type" id="wallet-managed" value="MANAGED" checked><label class="form-check-label" for="wallet-managed">CertiChain, with an encrypted wallet kept on the server</label></div>
+          <div class="form-check"><input class="form-check-input" type="radio" name="wallet_type" id="wallet-external" value="EXTERNAL"><label class="form-check-label" for="wallet-external">We do, with our own MetaMask wallet</label></div>
+        </fieldset>
+        <div class="col-12" id="wallet-field" hidden>
+          <label class="form-label" for="wallet_address">Wallet address</label>
+          <input class="form-control mono" id="wallet_address" name="wallet_address" placeholder="0x…" autocomplete="off" spellcheck="false">
+          <button class="btn btn-sm btn-outline-primary mt-2" type="button" id="connect-wallet">Use my MetaMask account</button>
+        </div>
+        <div class="col-sm-6"><label class="form-label" for="username">Username</label><input class="form-control" id="username" name="username" required maxlength="150" autocomplete="username"></div>
+        <div class="col-sm-6"><label class="form-label" for="password">Password</label><input class="form-control" id="password" name="password" type="password" required minlength="10" autocomplete="new-password" aria-describedby="password-help"><div class="form-text" id="password-help">At least 10 characters</div></div>
+        <div class="col-12"><button class="btn btn-primary" type="submit">Register university</button></div>
+      </div>
+    </form>
+  </div>
+</main>
+</body>
+</html>

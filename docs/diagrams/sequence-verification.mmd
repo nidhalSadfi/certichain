@@ -1,0 +1,25 @@
+sequenceDiagram
+  actor E as Employer
+  participant F as Frontend
+  participant A as Django API
+  participant D as PostgreSQL
+  participant C as Smart contract
+  E->>F: Scans the QR code, types the ID or uploads a PDF
+  F->>A: GET or POST /api/verification/{id}/
+  A->>D: Looks the certificate up
+  A->>C: getCertificate(id)
+  C-->>A: Hash, issuer, dates, revocation
+  alt Unknown to both
+    A-->>F: NOT_FOUND
+  else Not on the blockchain, unknown here, or wrong issuer
+    A-->>F: INVALID
+  else Revoked on the blockchain
+    A-->>F: REVOKED
+  else Registered and in force
+    A->>A: Computes SHA-256 of the upload, or of the stored copy
+    A->>C: verifyCertificate(id, computed hash)
+    C-->>A: Valid or HashMismatch
+    A-->>F: VALID or TAMPERED
+  end
+  A->>D: Logs result and source, nothing about the visitor
+  F-->>E: Coloured verdict and the list of checks

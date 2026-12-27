@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Profile | CertiChain</title>
+  <link rel="icon" href="/assets/img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="/assets/vendor/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/assets/vendor/fonts.css">
+  <link rel="stylesheet" href="/assets/css/app.css">
+  <script src="/assets/vendor/bootstrap.bundle.min.js" defer></script>
+  <script src="/assets/js/pages/profile.js" type="module"></script>
+</head>
+<body>
+<main hidden>
+  <div class="page-head"><h1>Profile and settings</h1></div>
+  <div class="row g-4">
+    <div class="col-lg-6">
+      <div class="panel mb-4"><h2>Account</h2><div id="account"></div></div>
+      <div class="panel" id="university" hidden><h2>University</h2></div>
+    </div>
+    <div class="col-lg-6">
+      <form id="change-password" class="panel">
+        <h2>Change password</h2>
+        <input type="text" name="username" autocomplete="username" hidden>
+        <div class="mb-3"><label class="form-label" for="current_password">Current password</label><input class="form-control" id="current_password" name="current_password" type="password" required autocomplete="current-password"></div>
+        <div class="mb-3"><label class="form-label" for="new_password">New password</label><input class="form-control" id="new_password" name="new_password" type="password" required minlength="10" autocomplete="new-password"><div class="form-text">At least 10 characters</div></div>
+        <button class="btn btn-primary" type="submit">Change password</button>
+      </form>
+    </div>
+  </div>
+</main>
+</body>
+</html>

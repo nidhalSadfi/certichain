@@ -1,0 +1,84 @@
+classDiagram
+  direction LR
+  class User {
+    +username
+    +email
+    +role
+    +status
+    +is_active() bool
+  }
+  class University {
+    +name
+    +registration_number
+    +wallet_type
+    +wallet_address
+    +status
+    +is_approved() bool
+    +signs_on_server() bool
+  }
+  class Student {
+    +student_reference
+    +full_name
+  }
+  class Certificate {
+    +uuid
+    +reference_number
+    +degree_title
+    +graduation_date
+    +sha256
+    +status
+    +transaction_hash
+    +is_on_chain() bool
+  }
+  class RevocationRecord {
+    +reason
+    +transaction_hash
+    +revoked_at
+  }
+  class VerificationLog {
+    +result
+    +source
+    +verified_at
+  }
+  class CertificateServices {
+    <<service>>
+    +create_certificate(student, data, pdf)
+    +register(certificate, transaction_hash)
+    +revoke(certificate, reason, transaction_hash)
+    +discard(certificate)
+  }
+  class VerificationService {
+    <<service>>
+    +verify(certificate_id, source, document)
+  }
+  class RegistryClient {
+    <<web3.py>>
+    +get_certificate(id)
+    +verify(id, hash)
+    +send_registration(account, id, hash)
+    +send_revocation(account, id)
+    +unsigned_registration(sender, id, hash)
+    +wait_for_event(name, transaction, id)
+  }
+  class CertificateRegistry {
+    <<Solidity contract>>
+    +authorizeUniversity(address)
+    +deauthorizeUniversity(address)
+    +registerCertificate(id, hash)
+    +revokeCertificate(id)
+    +getCertificate(id)
+    +verifyCertificate(id, hash) Status
+    +isRevoked(id) bool
+  }
+  User "1" -- "0..1" University : administers
+  User "1" -- "*" Student
+  University "1" -- "*" Student
+  University "1" -- "*" Certificate
+  Student "1" -- "*" Certificate
+  Certificate "1" -- "0..1" RevocationRecord
+  Certificate "0..1" -- "*" VerificationLog
+  CertificateServices ..> Certificate
+  CertificateServices ..> RegistryClient
+  VerificationService ..> VerificationLog
+  VerificationService ..> RegistryClient
+  RegistryClient ..> CertificateRegistry : JSON-RPC

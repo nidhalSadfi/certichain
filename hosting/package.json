@@ -1,0 +1,11 @@
+{
+  "name": "certichain-hosting",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Runs the CertiChain blockchain on a host without a permanent disk",
+  "dependencies": {
+    "ethers": "^6.13.0",
+    "ganache": "^7.9.2",
+    "pg": "^8.13.0"
+  }
+}

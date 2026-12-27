@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CertiChain: verify academic certificates</title>
+  <link rel="icon" href="/assets/img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="/assets/vendor/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/assets/vendor/fonts.css">
+  <link rel="stylesheet" href="/assets/css/app.css">
+  <script src="/assets/vendor/bootstrap.bundle.min.js" defer></script>
+  <script src="/assets/js/pages/landing.js" type="module"></script>
+</head>
+<body>
+<main>
+  <section class="hero">
+    <div class="container">
+      <div class="row gy-5 gx-lg-5 align-items-center">
+        <div class="col-lg-6">
+          <h1>Trust every certificate. Verify everything.</h1>
+          <p class="lead mt-3 mb-4">Universities record the fingerprint of each diploma on a blockchain. Anyone can then check, in seconds, that a diploma is genuine, unmodified and still in force.</p>
+          <form id="lookup" class="mb-3">
+            <label class="form-label" for="certificate-id">Certificate ID</label>
+            <div class="lookup">
+              <input class="form-control mono" id="certificate-id" name="certificate_id" placeholder="3f2b8c1a-d4e6-4f0a-9b7c-2d1e5f6a7b8c" required autocomplete="off" spellcheck="false">
+              <button class="btn btn-cyan" type="submit">Verify certificate</button>
+            </div>
+          </form>
+          <p class="mb-0"><a href="/verify">Scan a QR code instead</a></p>
+        </div>
+        <div class="col-lg-6">
+          <div class="demo" id="demo">
+            <p class="text-center muted mb-2">Try it: change one letter of this sample diploma</p>
+            <label class="visually-hidden" for="demo-name">Name on the sample diploma</label>
+            <input class="demo-line demo-name" id="demo-name" value="Amira Ben Salah" maxlength="40" autocomplete="off" spellcheck="false">
+            <p class="text-center muted my-2">Master of Engineering, with the grade</p>
+            <label class="visually-hidden" for="demo-grade">Grade on the sample diploma</label>
+            <input class="demo-line demo-degree" id="demo-grade" value="Good" maxlength="30" autocomplete="off" spellcheck="false">
+            <div class="row g-3 mt-3">
+              <div class="col-6"><p class="mb-1 small muted">Registered fingerprint</p><div id="demo-registered"></div></div>
+              <div class="col-6"><p class="mb-1 small muted">This document</p><div id="demo-current"></div></div>
+            </div>
+            <p class="demo-verdict mt-3 mb-0" id="demo-verdict" role="status"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>A stamp can be copied. A fingerprint cannot.</h2>
+      <p class="measure">Checking a diploma usually means emails and phone calls to the university, and days of waiting. A scanned signature or an edited PDF can pass unnoticed in the meantime.</p>
+      <div class="table-responsive mt-4">
+        <table class="table table-stack compare">
+          <thead><tr><th scope="col">Question</th><th scope="col">By email or phone</th><th scope="col">With CertiChain</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Did this university issue it?</th><td data-label="By email or phone">Wait for the registrar to answer</td><td data-label="With CertiChain">Signed by the university's own blockchain wallet</td></tr>
+            <tr><th scope="row">Was the document edited?</th><td data-label="By email or phone">Compare by eye</td><td data-label="With CertiChain">One changed character gives a different SHA-256 hash</td></tr>
+            <tr><th scope="row">Is it still in force?</th><td data-label="By email or phone">Ask again each time</td><td data-label="With CertiChain">Revocations show on the very next check</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-wash">
+    <div class="container">
+      <h2 class="mb-4">From graduation to verification</h2>
+      <ol class="steps">
+        <li><h3 class="mt-1">The university issues</h3><p class="mb-0">The diploma PDF is stored privately and its SHA-256 hash is computed.</p></li>
+        <li><h3 class="mt-1">The blockchain records</h3><p class="mb-0">A smart contract stores the hash, the certificate ID and the issuer. No name, no grade, no document.</p></li>
+        <li><h3 class="mt-1">The graduate shares</h3><p class="mb-0">A QR code or a link goes on the CV or in the application.</p></li>
+        <li><h3 class="mt-1">The employer checks</h3><p class="mb-0">The document is hashed again and compared with the blockchain. No account needed.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="row gy-4 gx-lg-5">
+        <div class="col-md-4"><h2>Universities</h2><p>Issue a diploma in one form, revoke it if it was a mistake, and see how often your certificates are checked.</p><a href="/register">Register a university</a></div>
+        <div class="col-md-4"><h2>Graduates</h2><p>Download your diplomas and share a verification link. Your university opens your account for you.</p><a href="/login">Sign in to your certificates</a></div>
+        <div class="col-md-4"><h2>Employers</h2><p>Upload the PDF a candidate sent you. It is compared with the registered original and is not kept.</p><a href="/verify">Verify a certificate</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+</body>
+</html>

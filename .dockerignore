@@ -1,0 +1,17 @@
+# Only what the image needs, so that a secret can never be copied into it.
+*
+!backend
+!frontend/public
+!hosting
+!contracts/package.json
+!contracts/package-lock.json
+!contracts/hardhat.config.js
+!contracts/contracts
+**/__pycache__
+**/node_modules
+**/.venv
+**/tests
+backend/storage
+backend/keystore
+backend/staticfiles
+**/.env

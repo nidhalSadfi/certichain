@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Certificates | CertiChain</title>
+  <link rel="icon" href="/assets/img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="/assets/vendor/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/assets/vendor/fonts.css">
+  <link rel="stylesheet" href="/assets/css/app.css">
+  <script src="/assets/vendor/bootstrap.bundle.min.js" defer></script>
+  <script src="/assets/js/pages/university-certificates.js" type="module"></script>
+</head>
+<body>
+<main hidden>
+  <div class="page-head"><h1>Certificates</h1><a class="btn btn-primary" href="/university/issue">Issue certificate</a></div>
+  <form class="row g-3 mb-3" id="filters" role="search">
+    <div class="col-md-5"><label class="form-label" for="search">Search</label><input class="form-control" id="search" name="search" type="search" placeholder="Name, student ID, reference or degree"></div>
+    <div class="col-6 col-md-2"><label class="form-label" for="status">Status</label><select class="form-select" id="status" name="status"><option value="">All</option><option value="ISSUED">Issued</option><option value="REVOKED">Revoked</option><option value="PENDING">Pending</option><option value="FAILED">Failed</option></select></div>
+    <div class="col-6 col-md-2"><label class="form-label" for="graduated_from">Graduated from</label><input class="form-control" id="graduated_from" name="graduated_from" type="date"></div>
+    <div class="col-6 col-md-2"><label class="form-label" for="graduated_to">Graduated to</label><input class="form-control" id="graduated_to" name="graduated_to" type="date"></div>
+  </form>
+  <div class="panel panel-flush" id="list"></div>
+</main>
+</body>
+</html>

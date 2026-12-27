@@ -1,0 +1,21 @@
+# secrets and local state
+.env
+.local/
+backend/storage/
+backend/keystore/
+contracts/deployments/ganache.json
+
+# dependencies and build output
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+contracts/artifacts/
+contracts/cache/
+contracts/coverage/
+contracts/coverage.json
+backend/staticfiles/
+e2e/test-results/
+e2e/playwright-report/
+e2e/.output/
+*.log

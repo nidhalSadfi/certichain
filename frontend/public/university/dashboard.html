@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard | CertiChain</title>
+  <link rel="icon" href="/assets/img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="/assets/vendor/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/assets/vendor/fonts.css">
+  <link rel="stylesheet" href="/assets/css/app.css">
+  <script src="/assets/vendor/bootstrap.bundle.min.js" defer></script>
+  <script src="/assets/js/pages/university-dashboard.js" type="module"></script>
+</head>
+<body>
+<main hidden>
+  <div class="page-head"><div><h1 id="name"></h1></div><a class="btn btn-primary" href="/university/issue">Issue certificate</a></div>
+  <dl class="figures mb-4" id="figures"></dl>
+  <div class="row g-4">
+    <div class="col-xl-7"><section class="panel h-100"><h2>Verifications in the last 14 days</h2><div id="chart"></div></section></div>
+    <div class="col-xl-5"><section class="panel h-100"><h2>Verification results</h2><div id="results"></div></section></div>
+    <div class="col-12"><section class="panel panel-flush"><h2 class="p-3 m-0">Latest certificates</h2><div id="recent"></div></section></div>
+  </div>
+</main>
+</body>
+</html>

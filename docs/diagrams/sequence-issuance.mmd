@@ -1,0 +1,27 @@
+sequenceDiagram
+  actor U as University administrator
+  participant F as Frontend
+  participant A as Django API
+  participant D as PostgreSQL
+  participant W as MetaMask
+  participant C as Smart contract
+  U->>F: Fills in the certificate form
+  F->>A: POST /api/certificates/
+  A->>A: Checks role, approval, data and PDF
+  A->>A: Creates or reads the PDF, computes SHA-256
+  A->>D: Saves the PDF and a PENDING record
+  alt Wallet held by the server
+    A->>C: registerCertificate(id, hash), signed from the encrypted keystore
+  else The university's own wallet
+    A-->>F: Unsigned transaction
+    F->>W: Asks for a signature
+    U->>W: Confirms
+    W->>C: registerCertificate(id, hash)
+    F->>A: POST /register/ with the transaction hash
+  end
+  C->>C: Checks wallet authorization and duplicates
+  C-->>A: CertificateRegistered event
+  A->>A: Compares event ID, hash and issuer with the record
+  A->>D: Status ISSUED, transaction hash and block
+  A-->>F: Certificate
+  F-->>U: Certificate ID, fingerprint and QR code

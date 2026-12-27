@@ -1,0 +1,87 @@
+erDiagram
+  USER ||--o| UNIVERSITY : administers
+  USER ||--o{ STUDENT : "is enrolled as"
+  UNIVERSITY ||--o{ STUDENT : registers
+  UNIVERSITY ||--o{ CERTIFICATE : issues
+  STUDENT ||--o{ CERTIFICATE : receives
+  CERTIFICATE ||--o| REVOCATION_RECORD : "may have"
+  UNIVERSITY ||--o{ REVOCATION_RECORD : signs
+  CERTIFICATE |o--o{ VERIFICATION_LOG : "is checked in"
+  CERTIFICATE ||--|| STORED_FILE : "is printed in"
+  UNIVERSITY ||--o| SERVER_WALLET : "may sign with"
+  USER {
+    bigint id PK
+    varchar username UK
+    varchar email UK
+    varchar password "salted hash"
+    varchar role "PLATFORM, UNIVERSITY, STUDENT"
+    varchar status "PENDING, ACTIVE, SUSPENDED"
+    timestamp date_joined
+  }
+  UNIVERSITY {
+    bigint id PK
+    bigint admin_id FK
+    varchar name
+    varchar registration_number UK
+    varchar official_email UK
+    varchar wallet_type "MANAGED, EXTERNAL"
+    varchar wallet_address UK
+    varchar status "PENDING, APPROVED, SUSPENDED"
+    timestamp created_at
+  }
+  STUDENT {
+    bigint id PK
+    bigint user_id FK
+    bigint university_id FK
+    varchar student_reference "unique per university"
+    varchar full_name
+    timestamp created_at
+  }
+  CERTIFICATE {
+    bigint id PK
+    uuid uuid UK "public certificate ID"
+    bigint student_id FK
+    bigint university_id FK
+    varchar holder_name
+    varchar reference_number "unique per university"
+    varchar degree_title
+    varchar field_of_study
+    date graduation_date
+    varchar document FK "name of the stored file"
+    char sha256 UK
+    varchar status "PENDING, FAILED, ISSUED, REVOKED"
+    varchar transaction_hash
+    bigint block_number
+    timestamp issued_at
+  }
+  REVOCATION_RECORD {
+    bigint id PK
+    bigint certificate_id FK
+    bigint university_id FK
+    varchar reason
+    varchar transaction_hash
+    bigint block_number
+    timestamp revoked_at
+  }
+  STORED_FILE {
+    varchar name PK
+    bytea content "PDF"
+    timestamp created_at
+  }
+  SERVER_WALLET {
+    varchar address PK
+    jsonb keystore "encrypted key"
+    timestamp created_at
+  }
+  CHAIN_BLOCK {
+    bigint number PK "hosted chain only"
+    bigint timestamp
+    jsonb transactions "signed bytes"
+  }
+  VERIFICATION_LOG {
+    bigint id PK
+    bigint certificate_id FK "empty if unknown"
+    varchar result "VALID, INVALID, TAMPERED, REVOKED, NOT_FOUND"
+    varchar source "QR, LINK, UPLOAD"
+    timestamp verified_at
+  }

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Certificate | CertiChain</title>
+  <link rel="icon" href="/assets/img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="/assets/vendor/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/assets/vendor/fonts.css">
+  <link rel="stylesheet" href="/assets/css/app.css">
+  <script src="/assets/vendor/bootstrap.bundle.min.js" defer></script>
+  <script src="/assets/js/pages/certificate.js" type="module"></script>
+</head>
+<body>
+<main hidden>
+  <div id="content"></div>
+  <div class="modal fade" id="revoke-modal" tabindex="-1" aria-labelledby="revoke-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered"><form class="modal-content" id="revoke">
+      <div class="modal-header"><h2 class="modal-title" id="revoke-title">Revoke this certificate?</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+      <div class="modal-body">
+        <p>Every future check will show it as revoked. This is written to the blockchain and cannot be undone.</p>
+        <label class="form-label" for="reason">Reason</label>
+        <textarea class="form-control" id="reason" name="reason" rows="3" minlength="5" maxlength="500" required aria-describedby="reason-help"></textarea>
+        <div class="form-text" id="reason-help">Seen by your university and the graduate, never by the public.</div>
+      </div>
+      <div class="modal-footer"><button type="button" class="btn btn-outline-primary" data-bs-dismiss="modal">Keep certificate</button><button type="submit" class="btn btn-danger">Revoke certificate</button></div>
+    </form></div>
+  </div>
+</main>
+</body>
+</html>

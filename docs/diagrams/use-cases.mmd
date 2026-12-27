@@ -1,0 +1,35 @@
+flowchart LR
+  OP["Platform operator"]
+  UA["University administrator"]
+  ST["Student"]
+  EM["Employer or public verifier"]
+  subgraph system [CertiChain]
+    direction TB
+    A1([Approve or suspend a university])
+    U1([Register the university])
+    U2([Register a student])
+    U3([Issue a certificate])
+    U3a([Hash the PDF and record it on the blockchain])
+    U4([Revoke a certificate])
+    U5([Search certificates, history and statistics])
+    S1([Activate the account])
+    S2([View and download own certificates])
+    S3([Share the link or QR code])
+    V1([Verify by QR code or certificate ID])
+    V2([Verify an uploaded document])
+    V3([Compare hash, issuer and revocation status])
+  end
+  OP --- A1
+  UA --- U1
+  UA --- U2
+  UA --- U3
+  UA --- U4
+  UA --- U5
+  S1 --- ST
+  S2 --- ST
+  S3 --- ST
+  V1 --- EM
+  V2 --- EM
+  U3 -. include .-> U3a
+  V1 -. include .-> V3
+  V2 -. include .-> V3
