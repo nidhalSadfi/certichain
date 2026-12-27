@@ -150,7 +150,7 @@ The website and its blockchain run in one container on [Render](https://render.c
 
 The first start creates the tables and deploys the contract. Losing `REGISTRY_OWNER_PRIVATE_KEY`, `KEYSTORE_PASSPHRASE` or the database makes the hosted certificates unusable, so keep a copy.
 
-To add the sample data, save the same variables in `.local/render.env` and run `backend/.venv/Scripts/python.exe scripts/seed_hosted.py https://your-site.onrender.com`. When the repository was added to Render by its public address, start updates by hand with **Manual Deploy**.
+To add the sample data, save the same variables in `.local/render.env` and run `backend/.venv/Scripts/python.exe scripts/seed_hosted.py https://your-site.onrender.com`. Render deploys again after each push to `main`.
 
 Limits of the free plans: the site sleeps after 15 minutes without visitors and needs a while to wake up; Render blocks SMTP, so emails only appear in its log.
 
