@@ -8,6 +8,7 @@
 | 4. Frontend: 14 pages, both dashboards, public verification | Done |
 | 5. Integration and tests: end-to-end scenario, tampering, revocation | Done |
 | 6. Documentation and presentation | Done |
+| 7. Free hosting on Render and Neon: <https://certichain-uam9.onrender.com> | Done |
 
 ## Not verified
 

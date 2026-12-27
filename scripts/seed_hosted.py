@@ -34,6 +34,7 @@ os.environ.update(
     BLOCKCHAIN_RPC_URL=f"{url}/api/blockchain/rpc/",
     DEPLOYMENT_FILE=str(deployment),
 )
+os.environ.setdefault("DB_PORT", "5432")  # otherwise the port in the local .env is used
 os.environ.setdefault("PGSSLMODE", "verify-full")
 os.environ.setdefault("PGSSLROOTCERT", certifi.where())
 sys.path.insert(0, str(ROOT / "backend"))

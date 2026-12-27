@@ -132,6 +132,8 @@ certichain/
 
 ## Host it for free
 
+Live demonstration: <https://certichain-uam9.onrender.com> (the first visit can take a minute or more, see the limits below).
+
 The website and its blockchain run in one container on [Render](https://render.com), and all data is in a [Neon](https://neon.com) PostgreSQL database. Render's free plan wipes the disk at every restart, so the chain writes each block to PostgreSQL and replays it when it starts (`hosting/chain.js`).
 
 1. Create a Neon project and note its **direct** connection details (not the pooled ones).
@@ -147,6 +149,8 @@ The website and its blockchain run in one container on [Render](https://render.c
 | `CLIENT_IP_HEADER` | `CF-Connecting-IP` |
 
 The first start creates the tables and deploys the contract. Losing `REGISTRY_OWNER_PRIVATE_KEY`, `KEYSTORE_PASSPHRASE` or the database makes the hosted certificates unusable, so keep a copy.
+
+To add the sample data, save the same variables in `.local/render.env` and run `backend/.venv/Scripts/python.exe scripts/seed_hosted.py https://your-site.onrender.com`. When the repository was added to Render by its public address, start updates by hand with **Manual Deploy**.
 
 Limits of the free plans: the site sleeps after 15 minutes without visitors and needs a while to wake up; Render blocks SMTP, so emails only appear in its log.
 
